@@ -3,6 +3,14 @@
 All notable changes to `cletter` are documented here. The project follows
 Semantic Versioning.
 
+## 0.4.3 - 2026-11-16
+
+- The JSR manifest declares its sibling imports (`jsr:@corbet-labs/cnice@0.1.2`,
+  `jsr:@corbet-labs/cdate@0.3.2`, `jsr:@corbet-labs/cink@0.2.1`, the exact versions
+  `package.json` pins), so `deno publish --dry-run` resolves them on a clean checkout
+  without `node_modules`. 0.4.2 was tagged but never published: its release build
+  failed at that step. No code or behavior change from 0.4.2.
+
 ## 0.4.2 - 2026-11-01
 
 - The Typst package imports `@preview/cnice:0.1.3`, `@preview/cdate:0.3.3`

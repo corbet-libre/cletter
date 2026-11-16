@@ -1,7 +1,12 @@
 {
   "name": "@corbet-labs/cletter",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "exports": "./src/index.ts",
+  "imports": {
+    "@corbet-labs/cnice": "jsr:@corbet-labs/cnice@0.1.2",
+    "@corbet-labs/cdate": "jsr:@corbet-labs/cdate@0.3.2",
+    "@corbet-labs/cink": "jsr:@corbet-labs/cink@0.2.1"
+  },
   "license": "LGPL-3.0-only",
   "publish": {
     "include": [
