@@ -3,6 +3,11 @@
 All notable changes to `cletter` are documented here. The project follows
 Semantic Versioning.
 
+## Unreleased
+
+- New `conformance` feature: `cletter::conformance` exposes the conformance vectors (shipped in the
+  package) and a runner, so dependents replay exactly the vectors of the release they link.
+
 ## 0.4.3 - 2026-11-16
 
 - The JSR manifest declares its sibling imports (`jsr:@corbet-labs/cnice@0.1.2`,
