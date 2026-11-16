@@ -18,7 +18,8 @@ copyFileSync(resolve(file), join(consumer, 'package.tgz'));
 const tarball = './package.tgz';
 if (manager === 'npm') run('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', tarball], consumer);
 else if (manager === 'pnpm') run('npx', ['--yes', 'pnpm@10.15.1', 'add', '--ignore-scripts', tarball], consumer);
-else if (manager === 'yarn') run('npx', ['--yes', 'yarn@1.22.22', 'add', '--ignore-scripts', tarball], consumer);
+// A private cache: yarn 1's shared cache can serve an earlier tarball installed from the same relative path.
+else if (manager === 'yarn') run('npx', ['--yes', 'yarn@1.22.22', 'add', '--ignore-scripts', '--cache-folder', join(consumer, '.yarn-cache'), tarball], consumer);
 else if (manager === 'bun') run('bun', ['add', '--ignore-scripts', tarball], consumer);
 else throw new Error(`Unknown manager ${manager}`);
 // Inspect the installed artifact, including the generated license inventory.
