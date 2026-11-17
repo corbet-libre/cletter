@@ -9,7 +9,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
-import { normalizeLocaleId, normalizeLanguage, countryFromLocation, orthographyReplacements, orthographyIssues, applyOrtho, opening, resolveLocale, salutation, subject, warnings, longDate, mediumDate, shortDate, monthYear } from '../src/index.js';
+import { normalizeLocaleId, normalizeLanguage, countryFromLocation, orthographyReplacements, orthographyIssues, applyOrtho, opening, resolveDocumentLocale, resolveLocale, salutation, subject, warnings, longDate, mediumDate, shortDate, monthYear } from '../src/index.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
 
@@ -19,6 +19,8 @@ interface Vector {
     locale: string;
     language?: string;
     location?: string;
+    region?: string;
+    default_locale?: string;
     person?: string;
     override?: string;
     title?: string;
@@ -49,6 +51,9 @@ function runVector(file: string, vector: Vector): void {
             break;
         case 'orthography_issues':
             actual = orthographyIssues(vector.locale, vector.text ?? '');
+            break;
+        case 'document_locale':
+            actual = resolveDocumentLocale(vector.language, vector.location, vector.region, vector.default_locale);
             break;
         case 'resolve_locale':
             actual = resolveLocale(vector.language, vector.location);

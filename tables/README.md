@@ -22,6 +22,13 @@ extract the country from the location (keywords, then Swiss cantons);
 map through `variants` (known country → variant, else base; no location →
 normalized language).
 
+`resolve_document_locale(language?, location?, region?, default_locale?)` keeps language and
+region apart: the language is the pick (a region inside the pick is explicit and wins); the region
+is the explicit `region`, else the country of the location, else the region of `default_locale`.
+The wording locale is `variants[base][region]` else the base; `date_locale` is `base-region`
+whenever a region is known (even when the table has no variant, e.g. `de` + `US` formats as
+`de-us` with `de` wording). Vectors: `tests/vectors/document_locale.json`.
+
 Lookups (`opening`, `subject`, orthography) then resolve exact code →
 base language → `fallback`. An explicit override always wins — tables
 supply defaults, never commands.

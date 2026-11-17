@@ -14,7 +14,7 @@ from ._tables import TABLES
 
 _LOCALES = TABLES["locales"]
 _COUNTRIES = TABLES["countries"]
-__all__ = ["normalize_locale_id", "normalize_language", "country_from_location", "resolve_locale",
+__all__ = ["normalize_locale_id", "normalize_language", "country_from_location", "resolve_locale", "resolve_document_locale",
            "opening", "subject", "salutation", "apply_ortho", "orthography_replacements", "orthography_issues", "warnings",
            "is_valid_date", "long_date", "medium_date", "month_year", "short_date",
            "available_locales", "closing", "honorific_warning",
@@ -66,6 +66,45 @@ def resolve_locale(language: str | None = None, location: str | None = None) -> 
     base = normalized.split("-", 1)[0]
     country = country_from_location(location) if location is not None else None
     return normalized if country is None else _LOCALES["variants"].get(base, {}).get(country, base)
+
+
+def _region_of(locale: str) -> str | None:
+    for part in locale.split("-")[1:]:
+        if (len(part) == 2 and part.isascii() and part.isalpha()) or (len(part) == 3 and part.isascii() and part.isdigit()):
+            return part.upper()
+    return None
+
+
+def resolve_document_locale(
+    language: str | None = None,
+    location: str | None = None,
+    region: str | None = None,
+    default_locale: str | None = None,
+) -> dict:
+    """Language and regional formatting of a document as two independent choices.
+
+    The language is the pick; a region inside the pick ('de-ch') is explicit and wins. The region
+    otherwise comes from `region`, then the free-text `location`, then the region of
+    `default_locale` (whose language is ignored). `locale` is the wording locale (the table
+    variant for that language and region, else the base language); `date_locale` is the regional
+    formatting locale, `region` the country it follows. Overrides stay with the caller.
+    """
+    picked = (normalize_language(language) if language is not None else None) or "en"
+    base = picked.split("-", 1)[0]
+    picked_region = _region_of(picked)
+    explicit = region.strip().upper() if region is not None and region.strip() else None
+    resolved = (
+        picked_region
+        or explicit
+        or (country_from_location(location) if location is not None else None)
+        or (_region_of(normalize_locale_id(default_locale)) if default_locale is not None else None)
+    )
+    locale = picked if picked_region else (_LOCALES["variants"].get(base, {}).get(resolved, base) if resolved else base)
+    return {
+        "locale": locale,
+        "date_locale": f"{base}-{resolved.lower()}" if resolved else None,
+        "region": resolved,
+    }
 
 
 def _entry(locale: str) -> dict:

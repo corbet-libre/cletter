@@ -128,6 +128,53 @@ export function resolveLocale(language?: string, location?: string): string {
     return LOCALES.variants[base]?.[country] ?? base;
 }
 
+/** What a document is written in and formatted for: two choices, never one. */
+export interface DocumentLocale {
+    /** The wording locale: opening, closing, subject and orthography follow it. */
+    locale: string;
+    /** The regional formatting locale for dates ('en-ch': English wording, Swiss formatting), or null. */
+    date_locale: string | null;
+    /** The region (uppercase country or three digits) that formatting follows, or null. */
+    region: string | null;
+}
+
+function regionOf(locale: string): string | null {
+    for (const part of locale.split('-').slice(1)) {
+        if (/^[A-Za-z]{2}$/.test(part) || /^[0-9]{3}$/.test(part)) return part.toUpperCase();
+    }
+    return null;
+}
+
+/**
+ * Resolve the language and the regional formatting of a document as two independent choices.
+ * The language is the pick; a region inside the pick ('de-ch') is explicit and wins. The region
+ * otherwise comes from `region`, then the free-text `location`, then the region of `defaultLocale`
+ * (whose language is ignored). The wording locale is the table variant for that language and
+ * region, else the base language. Overrides stay with the caller.
+ */
+export function resolveDocumentLocale(
+    language?: string,
+    location?: string,
+    region?: string,
+    defaultLocale?: string,
+): DocumentLocale {
+    const picked = (language !== undefined ? normalizeLanguage(language) : null) ?? 'en';
+    const base = baseLanguage(picked);
+    const pickedRegion = regionOf(picked);
+    const explicit = region !== undefined && region.trim() !== '' ? region.trim().toUpperCase() : null;
+    const resolved =
+        pickedRegion ??
+        explicit ??
+        (location !== undefined ? countryFromLocation(location) : null) ??
+        (defaultLocale !== undefined ? regionOf(normalizeLocaleId(defaultLocale)) : null);
+    const locale = pickedRegion !== null ? picked : ((resolved !== null ? LOCALES.variants[base]?.[resolved] : undefined) ?? base);
+    return {
+        locale,
+        date_locale: resolved !== null ? `${base}-${resolved.toLowerCase()}` : null,
+        region: resolved,
+    };
+}
+
 function resolveKey(locale: string): string {
     const lower = locale.toLowerCase();
     if (Object.hasOwn(LOCALES.locales, lower)) return lower;

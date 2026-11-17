@@ -28,6 +28,7 @@ ARGUMENTS = {
     "signature_size": ["image", "height_pt", "max_width_pt"],
     "image_snippet": ["path", "height_pt", "width_pt"],
     "resolve_locale": ["language", "location"],
+    "document_locale": ["language", "location", "region", "default_locale"],
     "normalize_locale_id": ["input"], "normalize_language": ["input"], "country_from_location": ["input"],
     "orthography_replacements": ["locale"], "orthography_issues": ["locale", "text"],
     "opening": ["locale", "person", "override"],
@@ -47,7 +48,7 @@ for file in files:
             values["input"] = base64.b64encode((ROOT / "tests/fixtures" / vector["fixture"]).read_bytes()).decode("ascii")
             if name != "normalize":
                 values["image"] = api.normalize(values["input"])
-        fn = getattr(api, name)
+        fn = getattr(api, "resolve_document_locale" if name == "document_locale" else name)
         actual = fn(*(values.get(key) for key in ARGUMENTS[name]))
         if name == "normalize" and actual is not None:
             actual = {key: getattr(actual, key) for key in ("mime", "width", "height")}

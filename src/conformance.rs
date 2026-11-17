@@ -5,8 +5,8 @@
 
 use crate::{
     apply_ortho, country_from_location, long_date, medium_date, month_year, normalize_language,
-    normalize_locale_id, opening, orthography_issues, orthography_replacements, resolve_locale,
-    salutation, short_date, subject, warnings,
+    normalize_locale_id, opening, orthography_issues, orthography_replacements,
+    resolve_document_locale, resolve_locale, salutation, short_date, subject, warnings,
 };
 
 /// Every vector file as `(file name, JSON text)`, in name order.
@@ -19,6 +19,10 @@ pub const VECTOR_FILES: &[(&str, &str)] = &[
     (
         "explicit_locale_ids.json",
         include_str!("../tests/vectors/explicit_locale_ids.json"),
+    ),
+    (
+        "document_locale.json",
+        include_str!("../tests/vectors/document_locale.json"),
     ),
     (
         "locale_policy.json",
@@ -64,6 +68,20 @@ pub fn run_vector(file: &str, vector: &serde_json::Value) {
             let language = vector.get("language").and_then(serde_json::Value::as_str);
             let location = vector.get("location").and_then(serde_json::Value::as_str);
             serde_json::Value::String(resolve_locale(language, location))
+        }
+        "document_locale" => {
+            let text = |key: &str| vector.get(key).and_then(serde_json::Value::as_str);
+            let document = resolve_document_locale(
+                text("language"),
+                text("location"),
+                text("region"),
+                text("default_locale"),
+            );
+            serde_json::json!({
+                "locale": document.locale,
+                "date_locale": document.date_locale,
+                "region": document.region,
+            })
         }
         "opening" => {
             let locale = vector["locale"].as_str().expect("vector needs locale");

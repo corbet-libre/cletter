@@ -36,6 +36,13 @@
       "subject_unsolicited": "Speculative Application",
       "use_ss": false,
     ),
+    "en-ch": (
+      "formal": "Dear Sir or Madam,",
+      "named": "Dear {name},",
+      "subject_prefix": "Application for",
+      "subject_unsolicited": "Speculative Application",
+      "use_ss": false,
+    ),
     "en-gb": (
       "formal": "Dear Sir or Madam,",
       "named": "Dear {name},",
@@ -302,6 +309,7 @@
     "el",
     "en",
     "en-au",
+    "en-ch",
     "en-gb",
     "en-us",
     "es",
@@ -356,6 +364,7 @@
       "IT": "it-it",
     ),
     "en": (
+      "CH": "en-ch",
       "GB": "en-gb",
       "US": "en-us",
       "AU": "en-au",

@@ -3,6 +3,19 @@
 All notable changes to `cletter` are documented here. The project follows
 Semantic Versioning.
 
+## 0.5.0 - 2026-11-18
+
+- New `resolve_document_locale` / `resolveDocumentLocale` / `document-locale` (Rust, JS, Python, Typst
+  in step; vectors in `tests/vectors/document_locale.json`): the language and the regional
+  formatting of a document as two independent choices. The language is the pick (a region in the
+  pick is explicit and wins); the region comes from an explicit country, then the free-text
+  location, then the region of a default locale. It returns the wording `locale`, the `date_locale`
+  for regional formatting and the `region`. "English with Swiss formatting" is `en-ch` wording
+  with `en-ch` dates; `de` + United States keeps `de` wording and formats dates as `de-us`.
+- The table gains `en-ch` explicitly (English wording, like `en`), and `variants` maps
+  `en` + `CH` to it. Behavior change: `resolve_locale("en", "Zürich")` is now `en-ch` (was `en`);
+  the wording is unchanged because `en-ch` carries the same entries as `en`.
+
 ## 0.4.4 - 2026-11-17
 
 - New `conformance` feature: `cletter::conformance` exposes the conformance vectors (shipped in the

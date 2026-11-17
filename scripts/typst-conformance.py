@@ -55,6 +55,7 @@ arguments = {
     "month_year": ["locale", "year", "month"], "is_supported": ["locale"],
     "is_valid_date": ["year", "month", "day"],
     "resolve_locale": [("language", "language"), ("location", "location")],
+    "document_locale": [("language", "language"), ("location", "location"), ("region", "region"), ("default-locale", "default_locale")],
     "normalize_locale_id": ["input"], "normalize_language": ["input"], "country_from_location": ["input"],
     "opening": ["locale", ("name", "person"), ("override", "override")],
     "subject": ["locale", ("title", "title"), ("prefix-override", "prefix_override")],
@@ -78,6 +79,8 @@ def value(item):
         ) + '"'
     if isinstance(item, list):
         return "(" + ",".join(map(value, item)) + ("," if item else "") + ")"
+    if isinstance(item, dict):
+        return "(" + ",".join(f"{key}: {value(entry)}" for key, entry in item.items()) + ")"
     return json.dumps(item, ensure_ascii=False)
 
 for library in libraries:

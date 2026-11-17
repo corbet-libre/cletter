@@ -140,6 +140,45 @@
     }
 }
 
+/// The region subtag of a locale ID (two letters, uppercased, or three digits), or none.
+#let region-of(locale) = {
+    let found = none
+    for part in locale.split("-").slice(1) {
+        if found == none and (part.matches(regex("^[A-Za-z]{2}$")).len() == 1 or part.matches(regex("^[0-9]{3}$")).len() == 1) {
+            found = upper(part)
+        }
+    }
+    found
+}
+
+/// What a document is written in and formatted for, as two independent choices: a dictionary of
+/// `locale` (the wording locale), `date_locale` (regional formatting, or none) and `region`.
+/// The language is the pick (a region inside it is explicit and wins); the region otherwise comes
+/// from `region`, then the `location`, then the region of `default-locale`.
+#let document-locale(language: none, location: none, region: none, default-locale: none) = {
+    let picked = if language == none { none } else { normalize-language(language) }
+    if picked == none { picked = "en" }
+    let base = base-language(picked)
+    let picked-region = region-of(picked)
+    let explicit = if region == none or region.trim() == "" { none } else { upper(region.trim()) }
+    let resolved = picked-region
+    if resolved == none { resolved = explicit }
+    if resolved == none and location != none { resolved = country-from-location(location) }
+    if resolved == none and default-locale != none { resolved = region-of(normalize-locale-id(default-locale)) }
+    let locale = if picked-region != none {
+        picked
+    } else if resolved != none {
+        locales-table.variants.at(base, default: (:)).at(resolved, default: base)
+    } else {
+        base
+    }
+    (
+        locale: locale,
+        date_locale: if resolved == none { none } else { base + "-" + lower(resolved) },
+        region: resolved,
+    )
+}
+
 /// Locale-correct salutation through the uniform renderer for every locale
 /// it covers (no per-language branch: coverage is data in the salutation
 /// tables); all other locales resolve the opening template.

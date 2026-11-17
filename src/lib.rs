@@ -178,6 +178,80 @@ pub fn resolve_locale(language: Option<&str>, location: Option<&str>) -> String 
         .unwrap_or(base)
 }
 
+/// What a document is written in and formatted for: two choices, never one.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DocumentLocale {
+    /// The wording locale: the table key for the picked language and region. Opening, closing,
+    /// subject and orthography follow it (an unknown region leaves the base language).
+    pub locale: String,
+    /// The regional formatting locale for dates (`en-ch`: English wording, Swiss formatting), or
+    /// `None` when no region is known. Hosts format dates with it unless the person chose one.
+    pub date_locale: Option<String>,
+    /// The region (uppercase ISO 3166 country, or UN M.49 digits) that formatting follows, if any.
+    pub region: Option<String>,
+}
+
+/// The region subtag of a locale ID: two letters (uppercased) or three digits.
+fn region_of(locale: &str) -> Option<String> {
+    locale
+        .split('-')
+        .skip(1)
+        .find(|part| {
+            (part.len() == 2 && part.bytes().all(|b| b.is_ascii_alphabetic()))
+                || (part.len() == 3 && part.bytes().all(|b| b.is_ascii_digit()))
+        })
+        .map(str::to_ascii_uppercase)
+}
+
+/// Resolve the language and the regional formatting of a document as two independent choices
+/// ("sometimes here in CH we write English but with Swiss formatting"):
+///
+/// - the language is the pick (`language`); a region inside the pick (`de-ch`, `en-us`) is an
+///   explicit choice and wins;
+/// - the region otherwise comes from `region` (an explicit country), then the free-text
+///   `location`, then the region of `default_locale` (whose language is ignored);
+/// - the wording locale is the variant the table has for that language and region, else the base
+///   language. Overrides stay with the caller: tables supply defaults, never commands.
+#[must_use]
+pub fn resolve_document_locale(
+    language: Option<&str>,
+    location: Option<&str>,
+    region: Option<&str>,
+    default_locale: Option<&str>,
+) -> DocumentLocale {
+    let picked = language
+        .and_then(normalize_language)
+        .unwrap_or_else(|| "en".to_owned());
+    let base = base_language(&picked).to_owned();
+    let picked_region = region_of(&picked);
+    let region = picked_region
+        .clone()
+        .or_else(|| {
+            region
+                .map(str::trim)
+                .filter(|r| !r.is_empty())
+                .map(str::to_ascii_uppercase)
+        })
+        .or_else(|| location.and_then(country_from_location).map(str::to_owned))
+        .or_else(|| default_locale.and_then(|d| region_of(&normalize_locale_id(d))));
+    let locale = if picked_region.is_some() {
+        picked
+    } else {
+        region
+            .as_deref()
+            .and_then(|r| LOCALES.variants.get(&base).and_then(|v| v.get(r)).cloned())
+            .unwrap_or_else(|| base.clone())
+    };
+    let date_locale = region
+        .as_deref()
+        .map(|r| format!("{base}-{}", r.to_ascii_lowercase()));
+    DocumentLocale {
+        locale,
+        date_locale,
+        region,
+    }
+}
+
 /// Resolve a lowercase table key: case-insensitive exact code, base language,
 /// then English fallback. All stored and returned locale IDs are lowercase.
 fn resolve_key(locale: &str) -> &'static str {

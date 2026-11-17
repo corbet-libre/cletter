@@ -1,0 +1,17 @@
+[
+  { "name": "zurich job in german", "fn": "document_locale", "language": "de", "location": "Zürich, Zug", "expected": { "locale": "de-ch", "date_locale": "de-ch", "region": "CH" } },
+  { "name": "zurich job in english: english wording, swiss formatting", "fn": "document_locale", "language": "en", "location": "Zürich, Zug", "expected": { "locale": "en-ch", "date_locale": "en-ch", "region": "CH" } },
+  { "name": "geneva job in french", "fn": "document_locale", "language": "fr", "location": "Genève, Genf", "expected": { "locale": "fr-ch", "date_locale": "fr-ch", "region": "CH" } },
+  { "name": "us job in english", "fn": "document_locale", "language": "en", "location": "New York, USA", "expected": { "locale": "en-us", "date_locale": "en-us", "region": "US" } },
+  { "name": "explicit region in the pick beats the location", "fn": "document_locale", "language": "en-US", "location": "Zürich, Zug", "expected": { "locale": "en-us", "date_locale": "en-us", "region": "US" } },
+  { "name": "explicit region argument beats the location", "fn": "document_locale", "language": "en", "location": "Zürich, Zug", "region": "us", "expected": { "locale": "en-us", "date_locale": "en-us", "region": "US" } },
+  { "name": "location beats the default locale", "fn": "document_locale", "language": "de", "location": "Wien, Österreich", "default_locale": "de-CH", "expected": { "locale": "de-at", "date_locale": "de-at", "region": "AT" } },
+  { "name": "default locale contributes its region only", "fn": "document_locale", "language": "en", "default_locale": "de-CH", "expected": { "locale": "en-ch", "date_locale": "en-ch", "region": "CH" } },
+  { "name": "region without a table variant keeps the base wording but the region formatting", "fn": "document_locale", "language": "de", "location": "New York, USA", "expected": { "locale": "de", "date_locale": "de-us", "region": "US" } },
+  { "name": "language with no variants keeps the region for formatting", "fn": "document_locale", "language": "ja", "location": "Zürich", "expected": { "locale": "ja", "date_locale": "ja-ch", "region": "CH" } },
+  { "name": "no region anywhere is the plain language", "fn": "document_locale", "language": "de", "expected": { "locale": "de", "date_locale": null, "region": null } },
+  { "name": "unknown language is english", "fn": "document_locale", "language": "xx", "location": "Zürich", "expected": { "locale": "en-ch", "date_locale": "en-ch", "region": "CH" } },
+  { "name": "missing language is english", "fn": "document_locale", "expected": { "locale": "en", "date_locale": null, "region": null } },
+  { "name": "blank explicit region falls through to the location", "fn": "document_locale", "language": "en", "location": "London, United Kingdom", "region": " ", "expected": { "locale": "en-gb", "date_locale": "en-gb", "region": "GB" } },
+  { "name": "default locale given with underscore and caps", "fn": "document_locale", "language": "fr", "default_locale": "DE_AT", "expected": { "locale": "fr", "date_locale": "fr-at", "region": "AT" } }
+]
