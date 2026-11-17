@@ -1,6 +1,6 @@
 {
   "name": "@corbet-labs/cletter",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "exports": "./src/index.ts",
   "imports": {
     "@corbet-labs/cnice": "jsr:@corbet-labs/cnice@0.1.2",
