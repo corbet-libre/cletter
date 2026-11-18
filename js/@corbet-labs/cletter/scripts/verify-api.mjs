@@ -12,7 +12,8 @@ export function verify(api) {
     check(api.closing('de-ch'), 'Freundliche Grüsse');
     check(api.longDate('de-ch', 2026, 9, 7), '7. September 2026');
     check(api.resolveLocale('de', 'Zürich, Zug'), 'de-ch');
-    check(api.resolveDocumentLocale('en', 'Zürich, Zug').locale, 'en-ch');
+    check(api.resolveDocumentLocale('en', 'Zürich, Zug').locale, 'en');
+    check(api.resolveDocumentLocale('en', 'Zürich, Zug').date_locale, 'en-ch');
     check(api.normalizeLanguage('DE_li'), 'de-li');
     check(api.normalizeLocaleId(' EN_CH '), 'en-ch');
     check(api.normalizeLocaleId('zh_Hant_TW'), 'zh-hant-tw');

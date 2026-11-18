@@ -364,7 +364,6 @@
       "IT": "it-it",
     ),
     "en": (
-      "CH": "en-ch",
       "GB": "en-gb",
       "US": "en-us",
       "AU": "en-au",

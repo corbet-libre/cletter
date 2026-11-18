@@ -26,8 +26,8 @@ normalized language).
 region apart: the language is the pick (a region inside the pick is explicit and wins); the region
 is the explicit `region`, else the country of the location, else the region of `default_locale`.
 The wording locale is `variants[base][region]` else the base; `date_locale` is `base-region`
-whenever a region is known (even when the table has no variant, e.g. `de` + `US` formats as
-`de-us` with `de` wording). Vectors: `tests/vectors/document_locale.json`.
+whenever a region is known (even when the table has no variant: `de` + `US` formats as `de-us` with `de` wording,
+and `en` + `CH` is `en` wording with `en-ch` formatting; `en-ch` is a table entry for an explicit pick only). Vectors: `tests/vectors/document_locale.json`.
 
 Lookups (`opening`, `subject`, orthography) then resolve exact code →
 base language → `fallback`. An explicit override always wins — tables

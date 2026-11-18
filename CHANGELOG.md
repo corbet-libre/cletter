@@ -3,6 +3,13 @@
 All notable changes to `cletter` are documented here. The project follows
 Semantic Versioning.
 
+## 0.5.1 - 2026-11-18
+
+- `en-ch` stays in the table as an explicit choice (a pick, `normalize_language("en-CH")`, an override), but a
+  Swiss location no longer derives it: `variants` has no `en` + `CH` entry again, so `resolve_locale("en", "Zürich")`
+  is `en` as before 0.5.0. `resolve_document_locale("en", "Zürich")` returns the wording locale `en` and still the
+  Swiss formatting (`date_locale` `en-ch`, region `CH`). Hosts that store the resolved locale on a job keep storing `en`.
+
 ## 0.5.0 - 2026-11-18
 
 - New `resolve_document_locale` / `resolveDocumentLocale` / `document-locale` (Rust, JS, Python, Typst
@@ -13,8 +20,7 @@ Semantic Versioning.
   for regional formatting and the `region`. "English with Swiss formatting" is `en-ch` wording
   with `en-ch` dates; `de` + United States keeps `de` wording and formats dates as `de-us`.
 - The table gains `en-ch` explicitly (English wording, like `en`), and `variants` maps
-  `en` + `CH` to it. Behavior change: `resolve_locale("en", "Zürich")` is now `en-ch` (was `en`);
-  the wording is unchanged because `en-ch` carries the same entries as `en`.
+  `en` + `CH` to it. (0.5.1 removed the automatic `en` + `CH` variant again.)
 
 ## 0.4.4 - 2026-11-17
 
