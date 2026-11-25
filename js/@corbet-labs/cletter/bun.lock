@@ -10,7 +10,7 @@
         "@corbet-labs/cnice": "0.1.3",
       },
       "devDependencies": {
-        "@types/node": "25.9.10",
+        "@types/node": "25.9.11",
         "typescript": "6.0.3",
       },
     },
@@ -22,7 +22,7 @@
 
     "@corbet-labs/cnice": ["@corbet-labs/cnice@0.1.3", "", {}, "sha512-UMkR0hJ32HYlcJf4hqL2pS/BzZR5li274RBRYFfM0H1sI+zHZbkFkvV9ngCADi/N3GrHH7ANq12vTpW+HJZpKQ=="],
 
-    "@types/node": ["@types/node@25.9.10", "", { "dependencies": { "undici-types": ">=7.24.0 <7.24.7" } }, "sha512-vNjzbf3gOlO91fEfXCex403DoqITNlhqGr3ALh0JaC+wAWYeDiR21m2e5k+JSl8pboDuQCWQ/9dQduKqLxU3dw=="],
+    "@types/node": ["@types/node@25.9.11", "", { "dependencies": { "undici-types": ">=7.24.0 <7.24.7" } }, "sha512-PEVFAZ5kMEs6FULpPLWPkggWD/05gAuUfUhBlrFGP4IKUKaeFzM9HqjNcexXkarBzglSf7A9cJWturQ7TpJDjA=="],
 
     "typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
