@@ -70,16 +70,6 @@ commands = [["python3", ".ci/check.py", "published-jsr"]]
 kind = "commands"
 commands = [["python3", ".ci/check.py", "published-python"]]
 
-# Manual publication adapter; no product compilation occurs.
-[checks.release]
-kind = "commands"
-commands = [["python3", ".ci/publish.py"]]
-
-# Syntax and manual publication contract; no product build or network.
-[checks.release-config]
-kind = "commands"
-commands = [["python3", ".ci/release-check.py"]]
-
 [checks.typst-family-preview]
 kind = "commands"
 commands = [["python3", ".ci/check.py", "typst-family-preview"]]
@@ -89,13 +79,12 @@ commands = [["python3", ".ci/check.py", "typst-family-preview"]]
 kind = "commands"
 commands = [["python3", ".ci/published-python-release.py"]]
 
-# verify aggregates the cached subset of the hosted Linux route (ci.yml case branches):
-# rust + ccid-defined standalone packaging/integration selectors in dependency
+# verify aggregates the cached subset: rust + ccid-defined standalone packaging/integration selectors in dependency
 # order. Registry/live-read selectors run FRESH after the cached verify via `ccid check`
 # (never `cached`): published-npm/jsr/python (+ resolve-dependencies for cletter;
-# licenses + jsr-registry + python-registry for ccht). Publication and artifact-manifest
-# selectors (release, rust-dependencies, typst-preview, registry-resolved previews) stay
-# defined and callable via the old ccid route; they are not in the default job.
+# licenses + jsr-registry + python-registry for ccht). Artifact-manifest
+# selectors (rust-dependencies, typst-preview, registry-resolved previews) stay
+# defined and callable; they are not in the default job.
 # No cache_inputs (broad default); no cache_outputs (packaging receipts land in ARTIFACT_ROOT,
 # outside the repo tree); no cache_env (no shells; dynamic paths must not key the cache).
 # No deny.toml ships, so there is no advisories check; freshness is carried by the

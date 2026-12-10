@@ -23,10 +23,6 @@ credentials, checks the commit, builds each package once from the lockfiles and
 uploads to crates.io, npm and PyPI. See [releasing](../docs/releasing.md). JSR is
 rehearsed but not uploaded by this route yet.
 
-The files in `.github/workflows` and `.ci/publish.py` belong to a retired hosted
-release route. No mirror forge runs them; `release-config` only keeps them
-consistent until they are removed.
-
 Select checks from changed inputs and missing evidence. A changed README does not
 require another Rust build. Table/API changes need affected language vectors;
 package metadata, exports and dependency changes need installed-package checks.
@@ -36,7 +32,6 @@ only for matching source, dependency closure, tools, configuration and environme
 | Selector | Coverage |
 | --- | --- |
 | `metadata` | Version alignment and byte-for-byte generated assets |
-| `release-config` | Release helper scripts and the retired hosted release files kept in `.github/`: consistent identities, Python/shell syntax; required provisioned Actionlint |
 | `fmt` | Rust formatting only |
 | `rust` | Locked Rust tests including doctests, formatting, Clippy with denied warnings |
 | `javascript` | Strict TypeScript and shared source vectors |

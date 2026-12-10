@@ -10,11 +10,9 @@ export UV_PYTHON_DOWNLOADS="${UV_PYTHON_DOWNLOADS:-never}"
 : "${CI_COMMIT_SHA:?verify requires the exact source revision}"
 : "${ARTIFACT_ROOT:?verify requires an absolute ARTIFACT_ROOT}"
 [[ "$ARTIFACT_ROOT" = /* ]] || { echo "ARTIFACT_ROOT must be absolute" >&2; exit 2; }
-# Hosted route mirror: .github/workflows/ci.yml case branches (rust/fmt/release-config)
-# plus every ccid-defined standalone packaging/integration selector in dependency order
+# Every ccid-defined standalone packaging/integration selector in dependency order
 # (js-package before js-pnpm/js-yarn/js-bun; packaging before registry reads).
-# Excluded by hosted policy, kept callable: release, rust-dependencies, typst-preview
-# (this repo also: typst-conformance, resolve-dependencies).
+# Kept callable, not run here: rust-dependencies, typst-preview (this repo also: typst-conformance, resolve-dependencies).
 python3 .ci/check.py metadata
 cargo fmt --all -- --check
 cargo test --locked
@@ -28,4 +26,3 @@ python3 .ci/check.py python-package
 python3 .ci/check.py typst-package
 python3 .ci/check.py typst-conformance
 python3 .ci/check.py rust-package
-python3 .ci/release-check.py
