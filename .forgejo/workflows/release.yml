@@ -30,8 +30,8 @@ jobs:
             *) echo "release runs on a tag or on main (this is $GITHUB_REF)" >&2; exit 2 ;;
           esac
           case "${ONLY:-}" in *[!a-z\ ]*) echo "only: registry names separated by spaces" >&2; exit 2 ;; esac
-          # The request directory lies in the runner's state directory, which is the HOME of the job.
-          dir="$HOME/requests/release"
+          # The build host declares the request directory once and exports it to every job; it lies in the runner's state directory, which is the HOME of the job.
+          dir="${CCID_RELEASE_REQUEST_DIR:-$HOME/requests/release}"
           printf 'REPO=%s\nONLY=%s\n' "$GITHUB_REPOSITORY" "${ONLY:-}" > "$dir/.$GITHUB_SHA.tmp"
           mv -f "$dir/.$GITHUB_SHA.tmp" "$dir/$GITHUB_SHA"
           instance="$unit@$GITHUB_SHA.service"
