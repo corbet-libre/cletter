@@ -54,7 +54,7 @@ jobs:
       - name: Check out the exact shared publisher source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          repository: corbet-libs/ccid
+          repository: corbet-cid/ccid
           ref: ${{ env.CCID_REVISION }}
           path: .release-publisher-source
           persist-credentials: false
@@ -156,7 +156,7 @@ jobs:
       - name: Check out the exact shared publisher source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          repository: corbet-libs/ccid
+          repository: corbet-cid/ccid
           ref: ${{ env.CCID_REVISION }}
           path: .release-publisher-source
           persist-credentials: false

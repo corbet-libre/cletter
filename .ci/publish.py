@@ -10,7 +10,7 @@ import sys
 import tarfile
 import tempfile
 
-REPOSITORY = "corbet-foss/cletter"
+REPOSITORY = "corbet-libre/cletter"
 LIMIT = 128 * 1024 * 1024
 
 

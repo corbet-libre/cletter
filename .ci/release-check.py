@@ -47,7 +47,7 @@ def main():
              ".github/workflows/release.yml", ".github/workflows/ci.yml"]
     files = {path: (ROOT / path).read_text() for path in paths}
     package = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]["name"]
-    repository = "corbet-foss/" + package
+    repository = "corbet-libre/" + package
     adapter = ast.parse(files[".ci/publish.py"], filename=".ci/publish.py")
     ast.parse(files[".ci/release-check.py"], filename=".ci/release-check.py")
     assignments = {node.targets[0].id: ast.literal_eval(node.value) for node in adapter.body
@@ -62,7 +62,7 @@ def main():
     hosted = files[".github/workflows/release.yml"]
     pins = re.findall(r"^\s+CCID_REVISION:\s*['\"]?([0-9a-f]{40})['\"]?\s*$", hosted, re.M)
     require(len(pins) == 1, "Hosted release must pin a reviewed publisher revision")
-    require(hosted.count("repository: corbet-libs/ccid\n") == hosted.count("ref: ${{ env.CCID_REVISION }}\n") >= 1
+    require(hosted.count("repository: corbet-cid/ccid\n") == hosted.count("ref: ${{ env.CCID_REVISION }}\n") >= 1
             and "ref: " not in hosted.replace("ref: ${{ env.CCID_REVISION }}", ""),
             "Hosted checkout differs from the pinned publisher")
     # One pushed vX.Y.Z tag is the release trigger; dispatch re-runs or rehearses.

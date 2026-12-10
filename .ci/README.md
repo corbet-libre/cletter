@@ -1,79 +1,31 @@
-# Focused validation and release preparation
+# Focused validation and release
 
-Crow runs `.ci/ccid.toml` through the pinned native `ccid` command library.
-The repository commands also work on a suitably provisioned build host.
-The dispatcher stages the committed source and reports evidence; builds run only in CI.
-GitHub Actions has an equivalent manual public-source check route, which the
-tag-triggered release workflow reuses as its credential-free preparation job.
-
-## Manual GitHub Actions route
-
-When hosted execution is available, free, and appropriate for the public inputs,
-run `.github/workflows/ci.yml` with a comma-separated `checks` selection. It uses
-the same repository commands on Linux with two Cargo build/test threads and a
-15-minute job limit. Default selection: `metadata,rust`. Rust selects current
-`stable`; no older minimum version is checked or promised.
-
-JavaScript, package, and published-consumer selectors provision only their needed
-hosted tools. For additional manager coverage, select `js-package` before
-`js-pnpm`, `js-yarn`, or `js-bun` in the same run. The resulting artifact contains
-package receipts plus `hosted-run.json`, with the source/archive/workflow identity,
-locked input hashes, actual tools, and final check outcome. Hosted evidence does
-not claim execution by ccid or native Windows/macOS coverage.
+`.ci/ccid.toml` describes this repository's CI. Every push to `main` and every
+pull request runs the `verify` job on the primary forge (`ci / verify`): the
+cached `verify` selection, then the live-registry consumer checks fresh. The same
+repository commands work on a suitably provisioned build host. Mirror forges
+(GitHub, GitLab, Bitbucket) run no CI. Rust selects current `stable`; no older
+minimum version is checked or promised.
 
 Checks requiring operator-supplied artifact manifests (`rust-dependencies` and,
-where defined, `typst-preview`) stay on Crow. Private inputs and publishing
-credentials never enter this hosted workflow. Public registry consumer checks
-fail visibly when their exact dependency versions have not been published.
+where defined, `typst-preview`) are run by hand. Private inputs and publishing
+credentials never enter the verify job. Public registry consumer checks skip a
+version that is not on the registry yet (a release in waiting) and fail on any
+other answer.
 
-This manual workflow is not an expanded automatic provider mapping. Keep any
-existing `.ci/providers.toml` pilot unchanged until equivalent hosted execution
-and fallback identity are proved. Confirm unavailable execution before falling
-back to Crow; a failed test is not provider unavailability. `release.yml` calls
-it through `workflow_call` with the release selectors; the call runs at the
-release commit, so `hosted-run.json` still records this workflow's exact bytes
-and the tag's source archive. Publication stays in a separate job.
+## Releasing
 
-## Publishing prepared artifacts
+A release is deliberate, never per commit: push the tag `vX.Y.Z` on a green commit
+of `main`. `.forgejo/workflows/release.yml` (maintained by hand, not rendered from
+`.ci/ccid.toml`) hands that commit to the release publication unit of the build
+host; a manual run of it on `main` is a dry run. The unit holds the registry
+credentials, checks the commit, builds each package once from the lockfiles and
+uploads to crates.io, npm and PyPI. See [releasing](../docs/releasing.md). JSR is
+rehearsed but not uploaded by this route yet.
 
-The checked-in `.ci/publish.py` adapter uses the exact shared publisher resource
-from the release workflow's verified ccid archive. It imports existing source
-archives, preparation receipts and tested packages into one reviewed bundle;
-producer identities remain distinct from later CI/publisher commits. See the
-[shared import and publication contract](https://github.com/corbet-libs/ccid/blob/27c248aefa3c7198be6716a884d290c717774b21/adapters/registry-publish.md).
-
-A pushed `vX.Y.Z` tag runs `.github/workflows/release.yml` (see
-[releasing](../docs/releasing.md)). `prepare` calls `ci.yml` without credentials;
-`bundle` imports its exact packages for every registry, inspects the bundle and
-creates the GitHub release with `publication-bundle.tar`; `publish` alone gets
-`id-token: write`. It reconciles all channels, publishes missing Cargo packages
-through `rust-lang/crates-io-auth-action` and JSR through GitHub OIDC, and
-reports npm and PyPI as deferred until their trusted publisher rules exist.
-Those two are uploaded from the same release bundle by an operator with registry
-tokens outside hosted CI. Dispatching the workflow with `tag` publishes from an
-existing release bundle; dispatching it without `tag` rehearses the bundle.
-The existing release/tag is verified before uploads. Persistent local and
-immutable GitHub release journals prevent retries after an ambiguous upload,
-including across providers; no registry restriction is automatically changed.
-
-The manual Crow `release` workflow remains the fallback route. Supply
-`RELEASE_BUNDLE` (an existing worker file), `RELEASE_BUNDLE_SHA256`, and optionally
-`RELEASE_CHANNELS`; select exactly one registry with `RELEASE_OPERATION=publish`
-for an intended upload. `publish` with `all` is refused; status can inspect all.
-Bundle inspection has no credentials. Registry status loads only the GitHub
-release token; publication loads that token and the selected registry
-token in its own guarded step. Missing tokens for other registries do
-not block inspection, status or a selected upload. No build occurs with these
-credentials. Crow and GitHub Actions pin the same publisher revision.
-
-These adapters do not expand automatic provider mappings, create release tags,
-or establish hosted/native execution proof. Existing check recipes and the
-release publisher have separate explicit tool pins. Select `release-config` to
-check adapter identities, the tag trigger, Python/shell syntax and per-job
-credential boundaries without compiling products or accessing registries. Actionlint is required: Crow
-uses the existing tool on PATH or in the Nix store; hosted setup provisions it
-only for this selector. Evidence records its actual path and version. The
-repository checker installs nothing and fails if the required tool is absent.
+The files in `.github/workflows` and `.ci/publish.py` belong to a retired hosted
+release route. No mirror forge runs them; `release-config` only keeps them
+consistent until they are removed.
 
 Select checks from changed inputs and missing evidence. A changed README does not
 require another Rust build. Table/API changes need affected language vectors;
@@ -84,7 +36,7 @@ only for matching source, dependency closure, tools, configuration and environme
 | Selector | Coverage |
 | --- | --- |
 | `metadata` | Version alignment and byte-for-byte generated assets |
-| `release-config` | Release adapter contract (tag trigger, job permissions, OIDC routes, publisher pin) and Python/shell syntax; required provisioned Actionlint |
+| `release-config` | Release helper scripts and the retired hosted release files kept in `.github/`: consistent identities, Python/shell syntax; required provisioned Actionlint |
 | `fmt` | Rust formatting only |
 | `rust` | Locked Rust tests including doctests, formatting, Clippy with denied warnings |
 | `javascript` | Strict TypeScript and shared source vectors |
@@ -98,19 +50,19 @@ only for matching source, dependency closure, tools, configuration and environme
 | `resolve-dependencies` | Resolve published sibling Cargo/npm versions in scratch and export both lockfiles for review |
 | `published-npm`, `published-jsr`, `published-python` | Consumers of the exact version on the selected live registry |
 
-For example, use the existing dispatcher:
+For example, run selected checks with ccid on a provisioned host:
 
 ```sh
-crow-ci plan --repo . --workflow ccid --var CHECKS=metadata,rust
-crow-ci run --repo . --workflow ccid --var CHECKS=metadata,rust
+ccid check --repo . --check metadata,rust
 ```
 
-Before an initial release, choose all affected source and distribution checks:
+To exercise every source and distribution check before a release, select them
+all and supply an `ARTIFACT_ROOT`:
 
 ```sh
-crow-ci run --repo . --workflow ccid \
-  --var CHECKS=metadata,rust,javascript,rust-package,js-package,python-package,typst-package \
-  --var ARTIFACT_ROOT=/absolute/persistent/release-artifacts
+ARTIFACT_ROOT=/absolute/persistent/release-artifacts \
+  ccid check --repo . \
+  --check metadata,rust,javascript,rust-package,js-package,python-package,typst-package
 ```
 
 `ARTIFACT_ROOT` is a worker path supplied by the operator. Each package selector
@@ -150,9 +102,8 @@ After the three sibling versions declared in `Cargo.toml` and the JavaScript
 `package.json` are published on crates.io and npm, prepare cletter's registry locks:
 
 ```sh
-crow-ci run --repo . --workflow ccid \
-  --var CHECKS=resolve-dependencies \
-  --var ARTIFACT_ROOT=/absolute/persistent/release-artifacts
+ARTIFACT_ROOT=/absolute/persistent/release-artifacts \
+  ccid check --repo . --check resolve-dependencies
 ```
 
 This selector runs targeted `cargo update -p cnice -p cdate -p cink`
