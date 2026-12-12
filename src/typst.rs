@@ -106,10 +106,10 @@ const FAMILY: [Family; 3] = [
 /// world needs to import [`spec`]. cletter's family imports are pinned to
 /// the linked crate versions (see [Import versions](self#import-versions)).
 ///
-/// With ctypst, for example:
+/// With ctyp, for example:
 ///
 /// ```ignore
-/// let mut builder = ctypst::Engine::builder();
+/// let mut builder = ctyp::Engine::builder();
 /// for package in cletter::typst::packages() {
 ///     builder = builder.package(&package.spec, package.files)?;
 /// }
