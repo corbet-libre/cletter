@@ -27,6 +27,7 @@ kind = "commands"
 commands = [["python3", ".ci/check.py", "rust-dependencies"]]
 
 [checks.resolve-dependencies]
+cache = false  # run fresh, as the job script did (`ccid check`)
 kind = "commands"
 commands = [["python3", ".ci/check.py", "resolve-dependencies"]]
 
@@ -59,14 +60,17 @@ kind = "commands"
 commands = [["python3", ".ci/check.py", "typst-conformance"]]
 
 [checks.published-npm]
+cache = false  # run fresh, as the job script did (`ccid check`)
 kind = "commands"
 commands = [["python3", ".ci/check.py", "published-npm"]]
 
 [checks.published-jsr]
+cache = false  # run fresh, as the job script did (`ccid check`)
 kind = "commands"
 commands = [["python3", ".ci/check.py", "published-jsr"]]
 
 [checks.published-python]
+cache = false  # run fresh, as the job script did (`ccid check`)
 kind = "commands"
 commands = [["python3", ".ci/check.py", "published-python"]]
 
@@ -102,6 +106,14 @@ kind = "commands"
 commands = [["git", "ls-files", "--error-unmatch", "Cargo.lock"]]
 cache = false
 
+# The job's persistent environment, set up by ccid (moon and proto always). Two runs of this repository run at the same time.
+[runtime]
+tools = ["nodejs_24", "bun", "deno", "uv", "python3"]
+install_root = true
+state_env = { YARN_CACHE_FOLDER = "yarn-cache" }
+
+[toolchain]
+
 [render]
 render_schema = 2
 [jobs.verify]
@@ -109,5 +121,6 @@ scheduler = "forgejo"
 runs_on = "linux"
 checks = ["lockfile", "verify", "published-npm", "published-jsr", "published-python", "resolve-dependencies"]
 workflow = "ci"
-command = ["bash", ".ci/run-cached.sh"]
+command = ["ccid:run-declared-checks"]
+environment = { UV_PYTHON = "python3", UV_PYTHON_DOWNLOADS = "never" }
 siblings = { cdate = "main", cink = "main", cnice = "main" }

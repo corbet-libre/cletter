@@ -2,25 +2,29 @@
   "schema": 1,
   "generator": "ccid render v1",
   "tool_revision": "",
-  "manifest_sha256": "7a6ee4357cad63a3ba0bb7cc4a4f8cf7b5f20bca160dd6a6be0a26e74166b4f5",
+  "manifest_sha256": "77e808c3f10d4586fc2c22e9b808e8982b879c85419bffbb76ce345fe8f677f6",
   "jobs": {
     "verify": {
       "job": "verify",
       "scheduler": "forgejo",
       "checks": [
+        "lockfile",
         "verify",
         "published-npm",
         "published-jsr",
         "published-python",
-        "resolve-dependencies"
+        "resolve-dependencies",
+        "portable-paths"
       ],
       "workflow": "ci",
       "command": [
-        "bash",
-        ".ci/run-cached.sh"
+        "ccid:run-declared-checks"
       ],
+      "environment": {
+        "UV_PYTHON": "python3",
+        "UV_PYTHON_DOWNLOADS": "never"
+      },
       "runs_on": "linux",
-      "fold_portable_paths": "report",
       "archive_inputs": true,
       "siblings": {
         "cdate": "main",
