@@ -6,11 +6,11 @@ exec 2>&1
 : "${CI_COMMIT_SHA:?Missing verified source revision}"
 : "${CI_REPOSITORY_URL:?Missing canonical repository identity}"
 : "${CHECKS:?Missing declared check selection}"
-if [ "$CHECKS" != "verify,published-npm,published-jsr,published-python,resolve-dependencies" ]; then
-  echo "CHECKS must be exactly 'verify,published-npm,published-jsr,published-python,resolve-dependencies', got: $CHECKS" >&2
+if [ "$CHECKS" != "lockfile,verify,published-npm,published-jsr,published-python,resolve-dependencies" ]; then
+  echo "CHECKS must be exactly 'lockfile,verify,published-npm,published-jsr,published-python,resolve-dependencies', got: $CHECKS" >&2
   exit 2
 fi
-test -f Cargo.lock || { echo 'Cargo.lock must be present (committed snapshot)' >&2; exit 2; }
+"$CCID_BIN" check --repo "$PWD" --check lockfile
 cache_root=${CI_CACHE_ROOT:-${CARGO_HOME:-}}
 [[ $cache_root = /* ]] || { echo 'An absolute persistent CI_CACHE_ROOT or CARGO_HOME is required' >&2; exit 2; }
 namespace=$(printf '%s' "$CI_REPOSITORY_URL" | sha256sum | cut -c1-24)

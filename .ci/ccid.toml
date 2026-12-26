@@ -97,12 +97,17 @@ commands = [["bash", ".ci/verify.sh"]]
 cache_env = ["CCID_SIBLINGS_REVISIONS"]
 cache_tools = [["rustc", "-vV"], ["cargo", "--version"], ["python3", "--version"], ["node", "--version"], ["bun", "--version"], ["npm", "--version"], ["deno", "--version"], ["uv", "--version"]]
 
+[checks.lockfile]
+kind = "commands"
+commands = [["git", "ls-files", "--error-unmatch", "Cargo.lock"]]
+cache = false
+
 [render]
 render_schema = 2
 [jobs.verify]
 scheduler = "forgejo"
 runs_on = "linux"
-checks = ["verify", "published-npm", "published-jsr", "published-python", "resolve-dependencies"]
+checks = ["lockfile", "verify", "published-npm", "published-jsr", "published-python", "resolve-dependencies"]
 workflow = "ci"
 command = ["bash", ".ci/run-cached.sh"]
 siblings = { cdate = "main", cink = "main", cnice = "main" }
