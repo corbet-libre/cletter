@@ -18,15 +18,15 @@ salutation('de-ch', 'Frau Dr. Müller');
 | Environment | Command |
 | --- | --- |
 | Rust / Cargo | `cargo add cletter` |
-| Python / pip | `python -m pip install cletter==0.5.1` |
-| Python / uv | `uv add cletter==0.5.1` |
+| Python / pip | `python -m pip install cletter==0.6.0` |
+| Python / uv | `uv add cletter==0.6.0` |
 | Node.js / npm | `npm install @corbet-labs/cletter` |
 | pnpm | `pnpm add @corbet-labs/cletter` |
 | Yarn | `yarn add @corbet-labs/cletter` |
 | Bun | `bun add @corbet-labs/cletter` |
 | Deno | `deno add npm:@corbet-labs/cletter` |
 
-The 0.5.1 JavaScript distribution includes compiled ESM, CommonJS,
+The 0.6.0 JavaScript distribution includes compiled ESM, CommonJS,
 TypeScript declarations, and a standalone browser module. Node.js 20+ is
 supported; no TypeScript loader is required.
 
@@ -37,13 +37,13 @@ const { salutation } = require('@corbet-labs/cletter');
 
 ```html
 <script type="module">
-  import { salutation } from 'https://cdn.jsdelivr.net/npm/@corbet-labs/cletter@0.5.1/dist/browser.js';
+  import { salutation } from 'https://cdn.jsdelivr.net/npm/@corbet-labs/cletter@0.6.0/dist/browser.js';
   console.log(salutation('de-ch', 'Frau Dr. Müller'));
 </script>
 ```
 
 ```typst
-#import "@preview/cletter:0.5.1": salutation, closing
+#import "@preview/cletter:0.6.0": salutation, closing
 
 #salutation("de-ch", "Frau Dr. Müller")
 // Sehr geehrte Frau Dr. Müller
@@ -51,7 +51,7 @@ const { salutation } = require('@corbet-labs/cletter');
 // Freundliche Grüsse
 ```
 
-Python 3.10+ users can install [cletter 0.5.1 from PyPI](https://pypi.org/project/cletter/0.5.1/),
+Python 3.10+ users can install [cletter 0.6.0 from PyPI](https://pypi.org/project/cletter/0.6.0/),
 including its component dependencies. This release line is
 [LGPL-3.0-only WITH LGPL-3.0-linking-exception](https://git.corbet.ch/corbet-libre/cletter/src/branch/main/LICENSES/LGPL-3.0-linking-exception.txt);
 the retained 0.2.1 line stays Apache-2.0.
@@ -96,7 +96,7 @@ Cargo may resolve a newer compatible cnice, cdate or cink than the minimum
 this crate requires. `packages()` therefore pins the family import versions
 in cletter's sources to the crates actually linked; `FILES` keeps the sources
 exactly as published. Documents import the package as usual, for example
-`#import "@preview/cletter:0.5.1": salutation, closing`.
+`#import "@preview/cletter:0.6.0": salutation, closing`.
 
 ## Python
 
@@ -169,7 +169,7 @@ for generation, verification, and publication commands.
 
 ## License
 
-Copyright 2026 Julian Y. Richard Corbet. The 0.5.1 release line is licensed
+Copyright 2026 Julian Y. Richard Corbet. The release line from 0.5.1 on is licensed
 under [LGPL-3.0-only](https://git.corbet.ch/corbet-libre/cletter/src/branch/main/LICENSES/LGPL-3.0-only.txt)
 [WITH LGPL-3.0-linking-exception](https://git.corbet.ch/corbet-libre/cletter/src/branch/main/LICENSES/LGPL-3.0-linking-exception.txt),
 with the incorporated [GPL version 3](https://git.corbet.ch/corbet-libre/cletter/src/branch/main/LICENSES/GPL-3.0-only.txt).
@@ -178,7 +178,7 @@ library modifications stay LGPL. Applications can use a different license
 subject to the LGPL's conditions.
 Previously released and already prepared distributions retain their original
 grants. The installation examples above refer to those available releases;
-0.5.1 is published to registries.
+0.6.0 is published to registries.
 
 The Typst package no longer bundles copies of cnice, cdate or cink; it
 imports their own packages, which carry their own notices. Earlier releases

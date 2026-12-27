@@ -1,10 +1,10 @@
 # Installation and distribution
 
-The main branch ships 0.5.1 under LGPL-3.0-only WITH LGPL-3.0-linking-exception, published to registries. The existing releases documented below keep their original
+The main branch ships 0.6.0 under LGPL-3.0-only WITH LGPL-3.0-linking-exception, published to registries. The existing releases documented below keep their original
 license grants; this change does not replace their artifacts.
 
-The JavaScript, Rust and Typst examples below describe version 0.5.1;
-Python installation uses the published 0.5.1 release. Check the linked registry
+The JavaScript, Rust and Typst examples below describe version 0.6.0;
+Python installation uses the published 0.6.0 release. Check the linked registry
 or release for availability; a source manifest alone does not establish publication.
 
 ## JavaScript and Rust
@@ -18,20 +18,20 @@ version is promised.
 ## Python and the command line
 
 The pure Python package requires Python 3.10+ and is published on
-[PyPI](https://pypi.org/project/cletter/0.5.1/). Version 0.2.1 retains
+[PyPI](https://pypi.org/project/cletter/0.6.0/). Version 0.2.1 retains
 Apache-2.0;
-the LGPL-3.0-only WITH LGPL-3.0-linking-exception terms on main apply to the 0.5.1 release line.
+the LGPL-3.0-only WITH LGPL-3.0-linking-exception terms on main apply to the release line from 0.5.1 on.
 Install the PyPI release with pip or uv in your Python environment:
 
 ```sh
-python -m pip install cletter==0.5.1
+python -m pip install cletter==0.6.0
 ```
 
 ```sh
-uv pip install cletter==0.5.1
+uv pip install cletter==0.6.0
 ```
 
-For a uv project, `uv add cletter==0.5.1` adds the package to your dependencies.
+For a uv project, `uv add cletter==0.6.0` adds the package to your dependencies.
 The installer retrieves cnice,
 cdate and cink from PyPI automatically.
 
@@ -48,8 +48,8 @@ object of keyword arguments. Use `-` to read arguments from stdin. It writes
 JSON to stdout; errors use stderr and a nonzero exit status. Image bytes in
 the `normalize` result are base64 strings.
 
-For an isolated CLI environment, use `pipx install cletter==0.5.1` or
-`uv tool install cletter==0.5.1`.
+For an isolated CLI environment, use `pipx install cletter==0.6.0` or
+`uv tool install cletter==0.6.0`.
 
 The wheel contains no native extensions and is platform independent. Release
 evidence records the Python version and operating system actually exercised.
@@ -72,8 +72,8 @@ for a standalone call with `deno run --node-modules-dir=auto app.ts`.
 
 ## Typst
 
-Check out the release tag `v0.5.1` of the source repository and copy `typst.toml`, `README.md`, `LICENSE`, `LICENSE.md`, `LICENSES`, `typst` and `tables`
-into `typst/packages/local/cletter/0.5.1` under your
+Check out the release tag `v0.6.0` of the source repository and copy `typst.toml`, `README.md`, `LICENSE`, `LICENSE.md`, `LICENSES`, `typst` and `tables`
+into `typst/packages/local/cletter/0.6.0` under your
 [Typst data directory](https://github.com/typst/packages#local-packages):
 
 | System | Data directory |
@@ -83,7 +83,7 @@ into `typst/packages/local/cletter/0.5.1` under your
 | Windows | `%APPDATA%` |
 
 ```typst
-#import "@local/cletter:0.5.1": *
+#import "@local/cletter:0.6.0": *
 ```
 
 Those files are the package: its manifest, tables, source, and licenses; the archive CI packs from them is not a release
