@@ -3,6 +3,10 @@
 All notable changes to `cletter` are documented here. The project follows
 Semantic Versioning.
 
+## 0.6.0 - 2026-12-27
+
+- Version bump to continue the `@preview/cletter:0.6.0` version line. No behavior change from `0.5.1`.
+
 ## 0.5.1 - 2026-11-18
 
 - `en-ch` stays in the table as an explicit choice (a pick, `normalize_language("en-CH")`, an override), but a
